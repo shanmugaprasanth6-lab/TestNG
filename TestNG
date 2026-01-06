@@ -1,0 +1,67 @@
+      Difference between main() method and @Test
+
+   main() Method	
+Purpose	Entry point of a Java program	
+Run manually by Java runtim
+No annotation required
+No test reports generated
+
+	@Test Method (TestNG)
+Used for writing automated test cases	
+Run by TestNG framework
+Requires @Test annotation
+Generates HTML, XML test reports
+Uses TestNG Assert for validation
+
+    Title
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+public class SeleniumTitleTest {
+
+    @Test
+    public void SeleniumTitle() {
+        WebDriver driver = new ChromeDriver();
+        driver.get("https://www.selenium.dev/");
+
+        String actualTitle = driver.getTitle();
+        String expectedTitle = "Selenium";
+
+        Assert.assertTrue(actualTitle.contains(expectedTitle), 
+                "Title does not contain 'Selenium'");
+    }
+}
+
+
+ String are Equal
+
+import org.openqa.testng.Assert;
+import org.openqa.testng.annotations.Test;
+
+public class AssertTest{
+@Test
+public compareStrings{
+       string1="Sasidharan";
+       string2="Sasidharan";
+Assert.assertEquals(str1,str2, "Stringsa are not equal");
+System.out.println("Test passed:Both string are equal");
+   }
+}
+
+
+*TestNG report only logs methods with @Test annotation as test cases.
+*@BeforeTest and @BeforeMethod are configuration methods, not test cases.
+*It purpose is setup, not validation.
+*TestNG configuration logs
+*TestNG console output
+*Before Method are each time running test
+*Before test are once the running the test
+
+
+
+    
+
+   
